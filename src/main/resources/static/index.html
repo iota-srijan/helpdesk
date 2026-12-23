@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HelpDesk inbox</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>HelpDesk</h1>
+  <label>Tickets per page
+    <select id="size"><option>10</option><option selected>20</option><option>50</option></select>
+  </label>
+  <div class="pager">
+    <button id="prev">Newer</button>
+    <span id="page"></span>
+    <button id="next">Older</button>
+  </div>
+</header>
+
+<main>
+  <nav aria-label="How the inbox is loaded">
+    <div id="loaders"></div>
+    <button id="all">Run all</button>
+  </nav>
+
+  <section class="inbox">
+    <table>
+      <thead><tr><th>Ticket</th><th>Customer</th><th>Status</th><th class="num">Replies</th><th>Last reply</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <aside>
+    <div class="cost">
+      <div><strong id="queries"></strong><span>SQL queries</span></div>
+      <div><strong id="entities"></strong><span>entities loaded</span></div>
+      <div><strong id="wait"></strong><span>waiting, if one trip to the database takes 5&nbsp;ms</span></div>
+    </div>
+    <p id="why"></p>
+    <pre id="code"></pre>
+    <h2>SQL that ran</h2>
+    <ol id="sql"></ol>
+  </aside>
+</main>
+
+<dialog id="thread">
+  <div class="top"><h2 id="subject"></h2><button id="shut" aria-label="Close window">✕</button></div>
+  <p id="who"></p>
+  <ul id="replies"></ul>
+  <form id="form">
+    <textarea id="message" rows="3" maxlength="2000" required placeholder="Write a reply" aria-label="Reply"></textarea>
+    <div><button class="main">Send reply</button> <button type="button" id="close">Close ticket</button></div>
+  </form>
+</dialog>
+<p id="error" role="alert" hidden></p>
+<script src="app.js"></script>
+</body>
+</html>
